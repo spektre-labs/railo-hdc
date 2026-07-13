@@ -79,8 +79,10 @@ class RailoHD:
 def build() -> RailoHD:
     m = RailoHD()
     STATE = ROOT / "RAILO_STATE"
-    # verified facts
+    # verified facts — from the live substrate if present, else the bundled public sample (standalone clone)
     led = STATE / "VERIFIED_DISCOVERIES.jsonl"
+    if not led.exists():
+        led = pathlib.Path(__file__).with_name("sample_facts.jsonl")
     if led.exists():
         for i, l in enumerate(led.read_text().splitlines()):
             try: r = json.loads(l)
